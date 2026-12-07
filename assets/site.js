@@ -13,6 +13,7 @@ var SITE = {
     runway: "https://github.com/connorfray/sam-runway",
     daybook: "https://github.com/connorfray/sam-daybook",
     ask: "https://github.com/connorfray/sam-ask",
+    agent: "https://github.com/connorfray/sam-agent",
     calculator: "https://github.com/connorfray/sam-seat-calculator",
     lab: "https://github.com/connorfray/sam-lab"
   }

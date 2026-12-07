@@ -1,10 +1,11 @@
 # SAM family site
 
-A static landing page for the SAM family: five open source projects (MIT license) for people who manage software renewals, vendors and licenses.
+A static landing page for the SAM family: six open source projects (MIT license) for people who manage software renewals, vendors and licenses.
 
 - **SAM Runway**: a local-first renewals and software asset dashboard (the flagship).
 - **SAM Daybook**: a local daily notes app for vendor and renewal work.
-- **SAM Ask**: an MCP server with contract math tools and read-only tools over Runway and Daybook.
+- **SAM Ask**: an MCP server with contract and deal math tools and read-only tools over Runway and Daybook.
+- **SAM Agent**: a Claude Code agent that drafts renewal and negotiation work with SAM Ask's math, for a person to check.
 - **SAM Seat Calculator**: a one-page AI seat cost calculator.
 - **SAM Lab**: a scorecard of a free local model beside Claude on 20 public contract-extraction tasks.
 
@@ -50,7 +51,7 @@ All of them are in one object at the top of `assets/site.js`:
 |---|---|---|
 | `OWNER_NAME` | `"Connor Fray"` | Done. The same name is also in the page itself, so it reads right without JavaScript. |
 | `REPOS` | `https://github.com/connorfray/` plus `sam-runway`, `sam-daybook`, `sam-ask`, `sam-seat-calculator` and `sam-lab` | Done. These are the GitHub names; the local folders keep their working names. |
-| `REPO_LINKS_LIVE` | `false` | The one setting left. Set it to `true` once the five repositories are public. Until then the "Source code" buttons stay hidden and the footer lists plain project names, so the page has no dead links. |
+| `REPO_LINKS_LIVE` | `false` | The one setting left. Set it to `true` once the six repositories are public. Until then the "Source code" buttons stay hidden and the footer lists plain project names, so the page has no dead links. |
 
 One more, outside the JS: `name` in `wrangler.jsonc` is `sam-family-site`. Change it before the first Cloudflare deploy if you want another project name.
 
@@ -93,13 +94,15 @@ To rebuild: copy the SAM Seat Calculator repo (`sam-seat-calculator`, local fold
 
 The owner was away, so these were decided without asking.
 
-- **"Open source" wording.** At first the page said "five linked projects", because no license had been chosen. All five projects are now MIT licensed, so the page says "open source" and names the license.
+- **"Open source" wording.** At first the page said "five linked projects", because no license had been chosen. All the projects are MIT licensed, so the page says "open source" and names the license.
 - **Source links are off until the repositories are public.** See `REPO_LINKS_LIVE` above. A link to a repository that is private or missing reads badly.
 - **"11 views plus Settings".** The Runway README's table lists eleven working views and Settings.
 - **SAM Ask is described with its limits.** The six tools that read from Runway and Daybook are off by default and, per its README, have been run against the demo data of both apps and never against anyone's real data. The page says so.
 - **The two SAM Ask examples** use figures recorded in that README's worked examples (contracts LF-003 and LF-001, "today" fixed at 2027-01-15). The wording of the questions is illustrative, and the page says that too.
 - **SAM Lab.** The headline is the local model (stock `gpt-oss:20b`) at 18 of 20 correct with 0 unsupported claims when a quote is required, with Claude Opus 5.5 giving the same answer on all 20 tasks. Answering alone, the local model scored 18 and Claude 17. The Claude half cost $0.96. The page carries the README's own cautions: one run of each kind on 20 short contracts, a one-task difference means nothing, the two shared misses are arguable labels, and an earlier modified build of the same model scored 13 of 20.
 - **"No cloud" is scoped to the apps.** SAM Ask is used by an AI assistant, and SAM Lab's Claude half calls a cloud API, so the principle is worded about Runway and Daybook.
+- **SAM Agent** is described from its own README and its latest published scenario run (6 of 6 passing). The page says results vary from run to run, and that the agent runs in Claude Code, so the documents it reads go to the model. The example is the planted-instruction scenario, with the request shortened.
+- **SAM Ask lists sixteen tools**: the ten contract and judgement tools and the six deal math tools added with SAM Agent. The six app tools are described separately, as before.
 - **No hosted Daybook demo.** Daybook is a Windows app with a local server. The page shows screenshots and says it is built to run locally.
 - **Design.** Colors, the brand gradient, glass controls, soft cards and accent bands come from Runway's Vivid theme (`web/themes/vivid/vivid.css` and `palette.md`), with the same contrast-checked ink tokens. Dark mode follows the system setting. The system font stack is used, as in Runway, so no font files are loaded.
 - **The diagram** is two inline SVGs, one wide and one narrow, swapped at 720 px, so the labels stay readable on a phone.

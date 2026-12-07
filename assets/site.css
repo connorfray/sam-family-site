@@ -21,6 +21,7 @@
   --violet: #9249eb;
   --teal: #27a592;
   --gray: #a9aec2;
+  --green: #3d8a2e;
   --link: #194fe3;
   --focus: #194fe3;
   --brand-grad: linear-gradient(120deg, #0b3a75 0%, #1a4fd0 38%, #6a2bd6 72%, #a8177a 100%);
@@ -58,6 +59,7 @@
     --violet: #974ef0;
     --teal: #29aa94;
     --gray: #4f5674;
+    --green: #55a843;
     --link: #8db1ff;
     --focus: #7ea6ff;
     --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.4);
@@ -135,7 +137,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .lede { margin-top: 18px; max-width: 40em; color: var(--on-brand-soft); font-size: clamp(17px, 1.6vw, 19px); }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-.family { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 44px; }
+.family { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 44px; }
 .family a {
   display: block; height: 100%; padding: 14px 16px;
   border: 1px solid var(--glass-line); border-radius: 14px;
@@ -188,6 +190,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .accent-orange { --accent: var(--orange); }
 .accent-magenta { --accent: var(--magenta); }
 .accent-gray { --accent: var(--gray); }
+.accent-green { --accent: var(--green); }
 
 .tag {
   display: inline-block; padding: 2px 11px; border-radius: 999px;
@@ -242,6 +245,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .band-violet { fill: var(--violet); }
 .band-orange { fill: var(--orange); }
 .band-magenta { fill: var(--magenta); }
+.band-green { fill: var(--green); }
 
 /* ------------------------------------------------------------------ ask */
 .ask-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 32px; }
@@ -262,6 +266,11 @@ code { font-family: var(--mono); font-size: 0.9em; }
 .qa .tool code { display: inline-block; margin-top: 2px; padding: 2px 9px; border-radius: 6px; background: var(--surface-2); }
 .qa .a { padding: 12px 14px; border-radius: 12px; background: color-mix(in srgb, var(--violet) 7%, var(--surface-1)); color: var(--text-primary); }
 .ask-examples > .fine { margin-top: 0; }
+
+/* ------------------------------------------------------------------ agent */
+.agent .chips li { background: color-mix(in srgb, var(--green) 9%, var(--surface-1)); }
+.agent .qa .a { background: color-mix(in srgb, var(--green) 7%, var(--surface-1)); }
+.agent .stat-hero { align-self: start; }
 
 /* ------------------------------------------------------------------ lab */
 .lab-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; margin-top: 32px; }
