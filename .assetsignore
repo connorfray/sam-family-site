@@ -1,0 +1,11 @@
+# Files Wrangler should not upload as public assets (same format as .gitignore).
+.git
+.gitignore
+.assetsignore
+.claude
+.wrangler
+node_modules
+wrangler.jsonc
+preview.mjs
+README.md
+docs

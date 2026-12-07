@@ -1,0 +1,111 @@
+# SAM family site
+
+A static landing page for the SAM family: five linked projects for people who manage software renewals, vendors and licenses.
+
+- **SAM Runway**: a local-first renewals and software asset dashboard (the flagship).
+- **SAM Daybook**: a local daily notes app for vendor and renewal work.
+- **SAM Ask**: an MCP server with contract math tools and read-only tools over Runway and Daybook.
+- **SAM Seat Calculator**: a one-page AI seat cost calculator.
+- **SAM Lab**: a scorecard of a local open model on 20 public contract-extraction tasks.
+
+The page is plain HTML, one CSS file and one small JS file. There is no framework, no build step and no request to any other site. It works opened from disk and from any static host, including under a subpath, because every link is relative.
+
+Everything shown is invented demo data for one fictional company, Larkfield Group. The one exception is SAM Lab, whose test contracts are public filings from the CUAD dataset.
+
+![The page on a desktop screen, dark mode](docs/screenshot-desktop.png)
+
+A phone-width capture in light mode is in [docs/screenshot-mobile.png](docs/screenshot-mobile.png).
+
+## What is in the folder
+
+| Path | What it is |
+|---|---|
+| `index.html` | The landing page |
+| `assets/site.css` | Styles, light and dark, taken from Runway's Vivid theme |
+| `assets/site.js` | The config object (owner name, repo URLs) and about 15 lines that apply it |
+| `assets/img/` | Screenshots copied from the project repos, and the quokka sprite |
+| `runway-demo/index.html` | A copy of the standalone SAM Runway demo snapshot (about 3.4 MB, self-contained) |
+| `seat-calculator/` | The built SAM Seat Calculator |
+| `preview.mjs` | A tiny local static server for previewing, no dependencies |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare config for a static-assets deploy |
+| `docs/` | Two screenshots of the page |
+
+## Preview
+
+Open `index.html` in a browser. That is enough: the page, the Runway demo and the calculator all work from disk.
+
+To preview over HTTP, as a host would serve it:
+
+```powershell
+node preview.mjs
+```
+
+Then open http://127.0.0.1:8842/. Pass another port as the first argument if 8842 is taken, for example `node preview.mjs 8850`. The server binds to 127.0.0.1 only and serves this folder only.
+
+## Placeholders the owner must fill
+
+All of them are in one object at the top of `assets/site.js`:
+
+| Setting | Now | What to do |
+|---|---|---|
+| `OWNER_NAME` | `"the author"` | Put your name as it should appear in "How this was built". The page reads well with the placeholder. |
+| `REPOS` | five `https://github.com/connorfray/<repo>` URLs, each marked TODO | Confirm or change each URL once the repositories are named and public. The repo names used are the current folder names: `renewal-runway`, `sam-daybook`, `renewal-math-mcp`, `seat-cost-model`, `model-scorecard`. |
+| `REPO_LINKS_LIVE` | `false` | Set to `true` when the URLs are right. Until then the "Source code" buttons stay hidden and the footer lists plain project names, so the page has no dead links. |
+
+One more, outside the JS: `name` in `wrangler.jsonc` is `sam-family-site`. Change it before the first Cloudflare deploy if you want another project name.
+
+## Deploy
+
+Nothing has been deployed, and this repository has no remote. Both paths below serve the folder as it is.
+
+### Cloudflare (Workers static assets)
+
+`wrangler.jsonc` points at this folder and has no Worker script, so only static files are served. `.assetsignore` keeps the README, `docs/`, the preview server and the config files out of the upload.
+
+```powershell
+npx wrangler@latest login
+npx wrangler@latest deploy
+```
+
+The site is published on a `workers.dev` address. A custom domain can be attached afterwards in the Cloudflare dashboard. These steps follow the Cloudflare Workers static assets documentation as read in December 2026. They have not been run for this repository.
+
+### GitHub Pages
+
+1. Push this repository to GitHub.
+2. In the repository, open Settings, then Pages.
+3. Under "Build and deployment", choose "Deploy from a branch", pick the default branch and the `/ (root)` folder, and save.
+
+The site is then served at `https://<user>.github.io/<repo>/`. It works under that subpath because all links are relative. No Jekyll features are used. If Pages ever skips a file, add an empty `.nojekyll` file at the root.
+
+## Updating the two embedded pieces
+
+**Runway demo.** Copy `docs\demo\index.html` from the `renewal-runway` repo over `runway-demo\index.html`. Nothing else is needed.
+
+**Seat calculator.** The copy here differs from the calculator repo's own `dist` in three small ways, so that it works from a subfolder and from disk:
+
+1. It was built in a temporary copy of the repo with `base: "./"` added to `vite.config.ts`, so asset paths are relative.
+2. In `seat-calculator/index.html` the script tag is `<script defer src=...>`, not `<script type="module" crossorigin src=...>`, and the stylesheet link has no `crossorigin` attribute. Browsers refuse module scripts from `file://`, and the bundle has no imports or exports, so a deferred classic script behaves the same.
+3. A "Back to the SAM family page" link was added to its footer, and the `_headers` file was left out (it sets `X-Frame-Options` for a root deploy and has no effect in a subfolder).
+
+To rebuild: copy the `seat-cost-model` folder somewhere temporary, add `base: "./"` to its Vite config, run `npm ci` and `npm run build`, copy `dist\index.html` and `dist\assets` here, and reapply points 2 and 3.
+
+## Decisions made while building
+
+The owner was away, so these were decided without asking.
+
+- **No "open source" wording on the page.** The Runway and Daybook READMEs say no license has been chosen and that reuse is not granted yet. The page says "five linked projects" instead.
+- **Source links are off until the owner turns them on.** See `REPO_LINKS_LIVE` above. Publishing and naming are not decided, and a link to a repository that is private or missing reads badly.
+- **"11 views plus Settings".** The Runway README's table lists eleven working views and Settings.
+- **SAM Ask is described with its limits.** The six tools that read from Runway and Daybook are off by default and, per its README, have so far been tested against a mock server only. The page says so.
+- **The two SAM Ask examples** use figures recorded in that README's worked examples (contracts LF-003 and LF-001, "today" fixed at 2027-01-15). The wording of the questions is illustrative, and the page says that too.
+- **SAM Lab.** The headline is 16 of 20 correct with 0 unsupported claims when a quote is required, beside 13 of 20 answering alone. The cloud-model half is shown as "Pending" with no numbers. The page carries the README's own caution: one run of 20 tasks, so 16 against 13 is not proof that asking for a quote improves accuracy. The model is described as "one local open model, run through Ollama" and not by its build name.
+- **"No cloud" is scoped to the apps.** SAM Ask is used by an AI assistant, and SAM Lab's pending half calls a cloud API, so the principle is worded about Runway and Daybook.
+- **No hosted Daybook demo.** Daybook is a Windows app with a local server. The page shows screenshots and says it is built to run locally.
+- **Design.** Colors, the brand gradient, glass controls, soft cards and accent bands come from Runway's Vivid theme (`web/themes/vivid/vivid.css` and `palette.md`), with the same contrast-checked ink tokens. Dark mode follows the system setting. The system font stack is used, as in Runway, so no font files are loaded.
+- **The diagram** is two inline SVGs, one wide and one narrow, swapped at 720 px, so the labels stay readable on a phone.
+- **The quokka** appears once, in "How this was built". It is the front-facing sprite from Runway's `web/quokka.js`, saved as a PNG. It blinks, and stays still for people who ask for reduced motion.
+- **No names.** The page names no real company, person or employer, only the product integrations the READMEs name (Excel, ServiceNow, Microsoft Entra, Claude, Ollama) and the CUAD dataset.
+
+## How this was built
+
+The site was specified and directed by the owner. The code was written by Claude Code, Anthropic's coding agent.

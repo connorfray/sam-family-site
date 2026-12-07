@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The SAM family: local tools for software renewals, vendors and licenses</title>
+  <meta name="description" content="Five linked projects for people who manage software renewals, vendors and licenses: a renewals dashboard, a daily notes app, an MCP server for contract math, an AI seat cost calculator and a model scorecard. All demo data is invented.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231a4fd0'/%3E%3Cstop offset='1' stop-color='%23a8177a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='7' fill='url(%23g)'/%3E%3Cpath d='M8 22V14h4v8zm6 0V9h4v13zm6 0v-6h4v6z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="banner">
+  <div class="wrap topbar">
+    <a class="brand" href="#top" aria-label="The SAM family, top of page">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">SAM family</span>
+    </a>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#fit">How it fits</a></li>
+        <li><a href="#ask">Ask</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#lab">Lab</a></li>
+        <li><a href="#principles">Principles</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap hero" id="top">
+    <p class="eyebrow">Software asset management (SAM), on your own machine</p>
+    <h1>Local tools for people who manage software renewals, vendors and licenses.</h1>
+    <p class="lede">
+      Five linked projects. They read the spreadsheets and contract exports you already keep,
+      show what is due and what it costs, and let an AI assistant ask questions without doing
+      the arithmetic in its head.
+    </p>
+    <p class="cta">
+      <a class="btn btn-light" href="runway-demo/index.html">Try the live Runway demo</a>
+      <a class="btn btn-glass" href="seat-calculator/index.html">Open the calculator</a>
+    </p>
+
+    <ul class="family" aria-label="The five projects">
+      <li><a href="#runway"><b>SAM Runway</b><span>Renewals and software asset dashboard</span></a></li>
+      <li><a href="#daybook"><b>SAM Daybook</b><span>Daily notes for vendor and renewal work</span></a></li>
+      <li><a href="#ask"><b>SAM Ask</b><span>Contract math for an AI assistant</span></a></li>
+      <li><a href="#calculator"><b>SAM Seat Calculator</b><span>What AI seats cost over a term</span></a></li>
+      <li><a href="#lab"><b>SAM Lab</b><span>Can a local model read contracts?</span></a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================ products -->
+  <section class="section" id="products" aria-labelledby="products-h">
+    <div class="wrap">
+      <p class="kicker">The two products</p>
+      <h2 id="products-h">One shows the portfolio. One keeps the day.</h2>
+      <p class="section-lede">
+        Both run on your own computer and read the same tracker workbook and vendor folders.
+        Neither needs an account.
+      </p>
+
+      <article class="product card accent-blue" id="runway" aria-labelledby="runway-h">
+        <div class="product-copy">
+          <p class="tag">Flagship</p>
+          <h3 id="runway-h">SAM Runway</h3>
+          <p class="product-line">A local-first renewals and software asset dashboard that runs on your spreadsheets.</p>
+          <p>
+            Runway reads a renewals tracker workbook in Excel, a ServiceNow contract export,
+            a contract matrix, a folder of vendor contracts, notes and a Microsoft Entra
+            license-group export. It joins them into one picture of every title: when it ends,
+            when notice is due, what it costs, what the contract says, and where the records disagree.
+          </p>
+          <ul class="facts">
+            <li><b>11 views</b> plus Settings: Today, Renewals, Spend, Register, Hygiene and more.</li>
+            <li><b>Config-driven.</b> Two JSON files set the sources and the widgets. It works with only a tracker.</li>
+            <li><b>Privacy pass.</b> Names and email addresses are masked before anything is shown.</li>
+            <li><b>One-file snapshot.</b> A standalone HTML copy opens from disk with no server.</li>
+          </ul>
+          <p class="actions">
+            <a class="btn btn-primary" href="runway-demo/index.html">Try the live demo</a>
+            <a class="btn btn-outline repo" data-repo="runway" hidden>Source code</a>
+          </p>
+          <p class="fine">The demo is that one-file snapshot: 74 tracker titles across 45 vendors, all invented. About 3.4 MB.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/img/runway-today.jpg" width="800" height="500"
+                 alt="SAM Runway Today view: a gradient banner with six headline tiles, such as 17 dated obligations due within 30 days and $1.7M of open renewals in the next 90 days, above a chart of open renewals and an action queue.">
+            <figcaption>Today: a headline banner, open renewals by days to term end and annual cost, and the action queue.</figcaption>
+          </figure>
+          <figure class="shot shot-small">
+            <img src="assets/img/runway-spend.jpg" width="800" height="500" loading="lazy"
+                 alt="SAM Runway Spend view listing the biggest price changes by title, with spend by fiscal year below.">
+            <figcaption>Spend: biggest price changes. A jump that looks like a change in seats or term is marked "check scope" and left out of the total.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="product card accent-teal flip" id="daybook" aria-labelledby="daybook-h">
+        <div class="product-copy">
+          <p class="tag">Daily notes</p>
+          <h3 id="daybook-h">SAM Daybook</h3>
+          <p class="product-line">A local daily notes app for vendor by vendor, deadline-driven work.</p>
+          <p>
+            You write one note per day. Tags in the note build a running record for each vendor.
+            Tasks stay on a Radar beside the note until you close them, with due dates and who you
+            are waiting on.
+          </p>
+          <ul class="facts">
+            <li><b>Renewal dates feed.</b> End dates and notice dates, read from the tracker workbook you keep in Excel.</li>
+            <li><b>Weekly recap.</b> One click, copied as text or Markdown.</li>
+            <li><b>AI-readable mirror.</b> Plain Markdown copies of your notes, rewritten about 10 seconds after each change.</li>
+            <li><b>Read-only local API.</b> A program on the same PC can read the Radar, the dates and the notes.</li>
+          </ul>
+          <p class="actions">
+            <a class="btn btn-outline repo" data-repo="daybook" hidden>Source code</a>
+          </p>
+          <p class="fine">Windows only, one user, one PC. No AI model inside the app. There is no hosted demo: it is built to run locally.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/img/daybook-today.png" width="1440" height="900" loading="lazy"
+                 alt="SAM Daybook Today view: a Coming up strip of renewal and task dates, the day's note with vendor tags and tasks, and the Radar of open tasks on the right.">
+            <figcaption>Today: the Coming up strip, the day's note, and the Radar.</figcaption>
+          </figure>
+          <figure class="shot shot-small">
+            <img src="assets/img/daybook-vendor-record.png" width="1440" height="900" loading="lazy"
+                 alt="A vendor's record in SAM Daybook: key dates, open tasks and a timeline of tagged notes.">
+            <figcaption>A vendor's record, built from the tags in your daily notes.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ how it fits -->
+  <section class="section section-tint" id="fit" aria-labelledby="fit-h">
+    <div class="wrap">
+      <p class="kicker">How the pieces fit</p>
+      <h2 id="fit-h">Your files in. Answers out. Nothing leaves the machine.</h2>
+      <p class="section-lede">
+        The tracker workbook and the vendor folders feed both apps. SAM Ask reads both apps.
+        The calculator and the lab stand beside them.
+      </p>
+
+      <figure class="diagram card">
+        <!-- wide layout -->
+        <svg class="dg dg-wide" viewBox="0 0 920 420" role="img" aria-labelledby="dgw-t dgw-d">
+          <title id="dgw-t">How the SAM family fits together</title>
+          <desc id="dgw-d">A tracker workbook and vendor folders feed SAM Runway and SAM Daybook. SAM Ask reads both apps, read-only. The seat calculator and SAM Lab stand beside them.</desc>
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head" d="M0 0L10 5L0 10z"/>
+            </marker>
+          </defs>
+
+          <text class="dg-col" x="20" y="26">Files you already keep</text>
+          <text class="dg-col" x="350" y="26">Local apps</text>
+          <text class="dg-col" x="680" y="26">Ask layer</text>
+
+          <g class="dg-lines">
+            <path d="M250 78H346" marker-end="url(#arw)"/>
+            <path d="M250 100L346 192" marker-end="url(#arw)"/>
+            <path d="M250 222H346" marker-end="url(#arw)"/>
+            <path d="M250 200L346 108" marker-end="url(#arw)"/>
+            <path d="M570 90L676 128" marker-end="url(#arw)"/>
+            <path d="M570 210L676 172" marker-end="url(#arw)"/>
+          </g>
+          <text class="dg-note" x="622" y="154" text-anchor="middle">read-only</text>
+
+          <g>
+            <rect class="dg-box" x="20" y="40" width="230" height="100" rx="14"/>
+            <rect class="dg-band band-gray" x="20" y="40" width="6" height="100" rx="3"/>
+            <text class="dg-title" x="42" y="72">Tracker workbook</text>
+            <text class="dg-sub" x="42" y="96">Renewals in Excel,</text>
+            <text class="dg-sub" x="42" y="114">one row per title</text>
+          </g>
+          <g>
+            <rect class="dg-box" x="20" y="160" width="230" height="100" rx="14"/>
+            <rect class="dg-band band-gray" x="20" y="160" width="6" height="100" rx="3"/>
+            <text class="dg-title" x="42" y="192">Vendor folders</text>
+            <text class="dg-sub" x="42" y="216">Contracts, quotes and briefs,</text>
+            <text class="dg-sub" x="42" y="234">one folder per vendor</text>
+          </g>
+
+          <g>
+            <rect class="dg-box" x="350" y="40" width="220" height="100" rx="14"/>
+            <rect class="dg-band band-blue" x="350" y="40" width="6" height="100" rx="3"/>
+            <text class="dg-title" x="372" y="72">SAM Runway</text>
+            <text class="dg-sub" x="372" y="96">Renewals dashboard: dates,</text>
+            <text class="dg-sub" x="372" y="114">cost, evidence and gaps</text>
+          </g>
+          <g>
+            <rect class="dg-box" x="350" y="160" width="220" height="100" rx="14"/>
+            <rect class="dg-band band-teal" x="350" y="160" width="6" height="100" rx="3"/>
+            <text class="dg-title" x="372" y="192">SAM Daybook</text>
+            <text class="dg-sub" x="372" y="216">Daily notes, tasks and</text>
+            <text class="dg-sub" x="372" y="234">a record per vendor</text>
+          </g>
+
+          <g>
+            <rect class="dg-box" x="680" y="90" width="220" height="120" rx="14"/>
+            <rect class="dg-band band-violet" x="680" y="90" width="6" height="120" rx="3"/>
+            <text class="dg-title" x="702" y="122">SAM Ask</text>
+            <text class="dg-sub" x="702" y="146">MCP server: contract math</text>
+            <text class="dg-sub" x="702" y="164">and read-only lookups</text>
+            <text class="dg-sub" x="702" y="182">for your AI assistant</text>
+          </g>
+
+          <path class="dg-rule" d="M20 292H900"/>
+          <text class="dg-col" x="20" y="316">Standing beside them</text>
+          <g>
+            <rect class="dg-box dg-dashed" x="20" y="330" width="430" height="78" rx="14"/>
+            <rect class="dg-band band-orange" x="20" y="330" width="6" height="78" rx="3"/>
+            <text class="dg-title" x="42" y="360">SAM Seat Calculator</text>
+            <text class="dg-sub" x="42" y="384">AI seat cost, with the seat rules of Runway's seats view</text>
+          </g>
+          <g>
+            <rect class="dg-box dg-dashed" x="470" y="330" width="430" height="78" rx="14"/>
+            <rect class="dg-band band-magenta" x="470" y="330" width="6" height="78" rx="3"/>
+            <text class="dg-title" x="492" y="360">SAM Lab</text>
+            <text class="dg-sub" x="492" y="384">Tests the quote check that contract review depends on</text>
+          </g>
+        </svg>
+
+        <!-- narrow layout -->
+        <svg class="dg dg-narrow" viewBox="0 0 360 600" role="img" aria-labelledby="dgn-t dgn-d">
+          <title id="dgn-t">How the SAM family fits together</title>
+          <desc id="dgn-d">A tracker workbook and vendor folders feed SAM Runway and SAM Daybook. SAM Ask reads both apps, read-only. The seat calculator and SAM Lab stand beside them.</desc>
+          <defs>
+            <marker id="arn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="dg-head" d="M0 0L10 5L0 10z"/>
+            </marker>
+          </defs>
+
+          <text class="dg-col" x="8" y="18">Files you already keep</text>
+          <g class="dg-lines">
+            <path d="M60 116V168" marker-end="url(#arn)"/>
+            <path d="M300 116V168" marker-end="url(#arn)"/>
+            <path d="M120 116L246 168" marker-end="url(#arn)"/>
+            <path d="M240 116L114 168" marker-end="url(#arn)"/>
+            <path d="M91 256L140 306" marker-end="url(#arn)"/>
+            <path d="M269 256L220 306" marker-end="url(#arn)"/>
+          </g>
+          <text class="dg-note" x="180" y="284" text-anchor="middle">read-only</text>
+
+          <g>
+            <rect class="dg-box" x="8" y="30" width="166" height="86" rx="12"/>
+            <rect class="dg-band band-gray" x="8" y="30" width="5" height="86" rx="2.5"/>
+            <text class="dg-title" x="22" y="58">Tracker workbook</text>
+            <text class="dg-sub" x="22" y="80">Renewals in Excel,</text>
+            <text class="dg-sub" x="22" y="97">one row per title</text>
+          </g>
+          <g>
+            <rect class="dg-box" x="186" y="30" width="166" height="86" rx="12"/>
+            <rect class="dg-band band-gray" x="186" y="30" width="5" height="86" rx="2.5"/>
+            <text class="dg-title" x="200" y="58">Vendor folders</text>
+            <text class="dg-sub" x="200" y="80">Contracts and quotes,</text>
+            <text class="dg-sub" x="200" y="97">a folder per vendor</text>
+          </g>
+
+          <g>
+            <rect class="dg-box" x="8" y="170" width="166" height="86" rx="12"/>
+            <rect class="dg-band band-blue" x="8" y="170" width="5" height="86" rx="2.5"/>
+            <text class="dg-title" x="22" y="198">SAM Runway</text>
+            <text class="dg-sub" x="22" y="220">Renewals dashboard:</text>
+            <text class="dg-sub" x="22" y="237">dates, cost, gaps</text>
+          </g>
+          <g>
+            <rect class="dg-box" x="186" y="170" width="166" height="86" rx="12"/>
+            <rect class="dg-band band-teal" x="186" y="170" width="5" height="86" rx="2.5"/>
+            <text class="dg-title" x="200" y="198">SAM Daybook</text>
+            <text class="dg-sub" x="200" y="220">Daily notes, tasks,</text>
+            <text class="dg-sub" x="200" y="237">a record per vendor</text>
+          </g>
+
+          <g>
+            <rect class="dg-box" x="40" y="308" width="280" height="88" rx="12"/>
+            <rect class="dg-band band-violet" x="40" y="308" width="5" height="88" rx="2.5"/>
+            <text class="dg-title" x="56" y="336">SAM Ask</text>
+            <text class="dg-sub" x="56" y="358">MCP server: contract math and read-only</text>
+            <text class="dg-sub" x="56" y="375">lookups for your AI assistant</text>
+          </g>
+
+          <path class="dg-rule" d="M8 418H352"/>
+          <text class="dg-col" x="8" y="440">Standing beside them</text>
+          <g>
+            <rect class="dg-box dg-dashed" x="8" y="452" width="344" height="64" rx="12"/>
+            <rect class="dg-band band-orange" x="8" y="452" width="5" height="64" rx="2.5"/>
+            <text class="dg-title" x="22" y="478">SAM Seat Calculator</text>
+            <text class="dg-sub" x="22" y="499">AI seat cost, with Runway's seat rules</text>
+          </g>
+          <g>
+            <rect class="dg-box dg-dashed" x="8" y="528" width="344" height="64" rx="12"/>
+            <rect class="dg-band band-magenta" x="8" y="528" width="5" height="64" rx="2.5"/>
+            <text class="dg-title" x="22" y="554">SAM Lab</text>
+            <text class="dg-sub" x="22" y="575">Tests the quote check behind contract review</text>
+          </g>
+        </svg>
+
+        <figcaption>
+          Runway can also read a ServiceNow contract export, a contract matrix and a Microsoft Entra
+          license-group export. The apps only read the tracker and the exports. Each project stands alone.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============================================================ ask -->
+  <section class="section" id="ask" aria-labelledby="ask-h">
+    <div class="wrap">
+      <p class="kicker">SAM Ask</p>
+      <h2 id="ask-h">Let the model do the asking, not the arithmetic.</h2>
+      <p class="section-lede">
+        SAM Ask is a small MCP server. It gives an AI assistant such as Claude a tool for each
+        renewal question, so answers are calculated, not guessed.
+      </p>
+
+      <div class="ask-grid">
+        <div class="card accent-violet ask-tools">
+          <h3>Ten tools for contract math and working rules</h3>
+          <ul class="chips" aria-label="What the tools answer">
+            <li>Notice deadlines</li>
+            <li>Uplift caps</li>
+            <li>True-up exposure</li>
+            <li>Discount checks</li>
+            <li>Date status</li>
+            <li>Fiscal-year split</li>
+            <li>Price change with scope check</li>
+            <li>Deadline state</li>
+            <li>List and read contract records</li>
+          </ul>
+          <p>
+            Six more tools read from SAM Runway and SAM Daybook when they are running on the same
+            computer: one title, a list of titles, the open-task Radar, the dates coming up, a
+            vendor's record, and a search of the notes.
+          </p>
+          <ul class="facts">
+            <li><b>Read only.</b> The app tools send GET requests and nothing else.</li>
+            <li><b>This computer only.</b> Any address other than 127.0.0.1 is refused.</li>
+            <li><b>Data, not instructions.</b> Text inside a note is never treated as a command.</li>
+          </ul>
+          <p class="fine">
+            The app tools are off by default. So far they are tested against a mock server, not
+            against the real apps. The sample data is 15 synthetic contract records.
+          </p>
+          <p class="actions"><a class="btn btn-outline repo" data-repo="ask" hidden>Source code</a></p>
+        </div>
+
+        <div class="ask-examples">
+          <figure class="qa card">
+            <figcaption class="qa-label">Example 1: a notice deadline that lands on a Saturday</figcaption>
+            <p class="q"><span class="who">You ask</span>When is the last day to stop the auto-renewal on contract LF-003?</p>
+            <p class="tool"><span class="who">Tool call</span><code>notice_deadline</code></p>
+            <p class="a"><span class="who">Answer</span>Send notice by <b>Friday 2027-04-30</b>. The term ends 2027-05-31 with 30 days of notice. Counting back gives Saturday 2027-05-01, so the safe date is the Friday before. 105 days left.</p>
+          </figure>
+          <figure class="qa card">
+            <figcaption class="qa-label">Example 2: a quote over the uplift cap</figcaption>
+            <p class="q"><span class="who">You ask</span>The vendor proposes 129,600 for LF-001. Is that within the cap?</p>
+            <p class="tool"><span class="who">Tool call</span><code>uplift_check</code></p>
+            <p class="a"><span class="who">Answer</span><b>Fail.</b> The current price is 120,000 and the cap is 5%, so the most the contract allows is 126,000. The quote is 3,600 over: an 8% increase, 3 points above the cap.</p>
+          </figure>
+          <p class="fine">
+            The figures are recorded tool output from the project's worked examples, with "today"
+            fixed at 2027-01-15. The questions are worded here for illustration.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ calculator -->
+  <section class="section section-tint" id="calculator" aria-labelledby="calc-h">
+    <div class="wrap">
+      <article class="product card accent-orange" aria-labelledby="calc-h">
+        <div class="product-copy">
+          <p class="tag">Zero install</p>
+          <h2 id="calc-h" class="h3">SAM Seat Calculator</h2>
+          <p class="product-line">What does an AI seat agreement cost over its term?</p>
+          <p>
+            A one-page calculator. Enter seat tiers, volume price breaks, seats added mid-term and a
+            prepaid usage-credit pool. It shows cost by tier and year, where each price break pays
+            for itself, and how much room is left under a spending cap.
+          </p>
+          <ul class="facts">
+            <li><b>Volume breaks</b> reprice every seat in the tier, so 250 seats can cost less than 249.</li>
+            <li><b>Prepaid credits</b> draw down, then overage starts. Unused credit is lost at term end.</li>
+            <li><b>Spending-cap headroom</b> uses the same seat rules as the AI seats view in SAM Runway.</li>
+          </ul>
+          <p class="actions">
+            <a class="btn btn-primary" href="seat-calculator/index.html">Open the calculator</a>
+            <a class="btn btn-outline repo" data-repo="calculator" hidden>Source code</a>
+          </p>
+          <p class="fine">An illustrative model with four preset scenarios. Every number in it is an invented, editable default.</p>
+        </div>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/img/calculator-spending-cap.jpg" width="800" height="562" loading="lazy"
+                 alt="The calculator's spending cap panel for the Larkfield Group scenario: a monthly run rate of $36,720, a projection of $430,214.98 to term end, $89,785.02 of room under the cap, and a waste check.">
+            <figcaption>The spending cap panel: monthly run rate, projection to term end, room under the cap and room before a change order.</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================ lab -->
+  <section class="section" id="lab" aria-labelledby="lab-h">
+    <div class="wrap">
+      <p class="kicker">SAM Lab</p>
+      <h2 id="lab-h">Can a local model be trusted to read a contract?</h2>
+      <p class="section-lede">
+        A scorecard of one local open model, run through Ollama on a laptop, on 20 public
+        contract-extraction tasks from the CUAD dataset.
+      </p>
+
+      <div class="lab-grid">
+        <div class="stat-hero">
+          <p class="stat-label">When every answer must carry a quote found in the contract text</p>
+          <p class="stat-value"><span class="big">16</span> of 20 correct, <span class="big">0</span> unsupported claims</p>
+          <div class="dots" aria-hidden="true">
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+            <i class="on"></i><i></i><i></i><i></i><i></i>
+          </div>
+          <p class="stat-sub">
+            The model claimed a clause was present 14 times. Each time, its quote was found word for
+            word in the contract. It never invented or paraphrased one.
+          </p>
+        </div>
+        <div class="lab-side">
+          <div class="card stat-card accent-magenta">
+            <p class="stat-label">Answering alone, no quote required</p>
+            <p class="stat-num">13 of 20</p>
+          </div>
+          <div class="card stat-card accent-gray">
+            <p class="stat-label">The cloud-model half</p>
+            <p class="stat-num">Pending</p>
+            <p class="fine">The Claude run is built but has not been run. No numbers yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card caveat">
+        <h3>Read it with care</h3>
+        <ul class="facts">
+          <li>It is one run of 20 tasks on one model. Do not read 16 against 13 as proof that asking for a quote makes the model more accurate.</li>
+          <li>A quote check catches made-up evidence, not misread evidence. Twice the model quoted real text and still gave the wrong answer. A person still has to read the quoted passage.</li>
+          <li>Only short contracts were used, so each one fits the local model whole.</li>
+        </ul>
+        <p class="actions"><a class="btn btn-outline repo" data-repo="lab" hidden>Method and raw results</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ principles -->
+  <section class="section section-tint" id="principles" aria-labelledby="principles-h">
+    <div class="wrap">
+      <p class="kicker">Principles</p>
+      <h2 id="principles-h">Keep the data local. Keep the rules written down.</h2>
+      <ul class="principles">
+        <li class="card accent-blue">
+          <h3>Local-first</h3>
+          <p>The apps run on your own machine and listen on 127.0.0.1 only. They read the files you already keep.</p>
+        </li>
+        <li class="card accent-teal">
+          <h3>No cloud</h3>
+          <p>No account, no hosted service, no telemetry. The apps load nothing from the internet: fonts and assets are local.</p>
+        </li>
+        <li class="card accent-violet">
+          <h3>Privacy pass</h3>
+          <p>Runway masks people's names and email addresses before anything is shown or written to a snapshot. It is pattern matching, not a guarantee.</p>
+        </li>
+        <li class="card accent-orange">
+          <h3>Evidence labels</h3>
+          <p>Every figure is Validated, Candidate or Tracker, so an executed contract is never mixed silently with a note or a working sheet.</p>
+        </li>
+        <li class="card accent-magenta">
+          <h3>Every finding quoted</h3>
+          <p>Runway's contract review returns findings with verbatim quotes, and each quote is checked against the document text.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ built -->
+  <section class="section" id="built" aria-labelledby="built-h">
+    <div class="wrap">
+      <div class="built card">
+        <div class="quokka" role="img" aria-label="The pixel quokka from SAM Runway, holding a leaf"></div>
+        <div>
+          <p class="kicker">How this was built</p>
+          <h2 id="built-h" class="h3">Directed by a practitioner. Written by Claude Code.</h2>
+          <p>
+            The family was specified and directed by <span data-owner>the author</span>, a software
+            asset management and sourcing practitioner, who set the scope, the business rules and
+            the edge cases, and reviewed the results. The code was written by Claude Code,
+            Anthropic's coding agent.
+          </p>
+          <p class="fine">The domain knowledge is the practitioner's: how notice periods, uplift caps, true-ups and discounts work in practice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-lead">Everything shown is invented demo data.</p>
+    <p>
+      All demos share one fictional company, Larkfield Group. Every vendor, product, person, price
+      and contract in them is made up, and any resemblance to a real company or contract is
+      unintended. The one exception is SAM Lab, whose 20 test contracts are public filings from the
+      CUAD dataset (CC BY 4.0).
+    </p>
+    <p>These are teaching and portfolio tools. Nothing here is pricing guidance or legal advice.</p>
+    <ul class="footer-links" aria-label="Projects">
+      <li><a class="repo" data-repo="runway">SAM Runway</a></li>
+      <li><a class="repo" data-repo="daybook">SAM Daybook</a></li>
+      <li><a class="repo" data-repo="ask">SAM Ask</a></li>
+      <li><a class="repo" data-repo="calculator">SAM Seat Calculator</a></li>
+      <li><a class="repo" data-repo="lab">SAM Lab</a></li>
+    </ul>
+    <p class="fine">This page loads no fonts, scripts or trackers from other sites.</p>
+  </div>
+</footer>
+</body>
+</html>
