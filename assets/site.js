@@ -1,20 +1,20 @@
 /* The SAM family landing page.
-   Everything the owner has to fill in lives in this one object. */
+   Everything the page fills in lives in this one object. */
 var SITE = {
-  // TODO(owner): your name as it should appear in "How this was built".
-  OWNER_NAME: "the author",
+  // The name shown in "How this was built".
+  OWNER_NAME: "Connor Fray",
 
   // TODO(owner): set to true once the repositories are public and the URLs below are right.
   // While false, the "Source code" buttons stay hidden and the footer lists plain names.
   REPO_LINKS_LIVE: false,
 
-  // TODO(owner): confirm each repository URL. Names and publishing are not decided yet.
+  // The repository of each project.
   REPOS: {
-    runway: "https://github.com/connorfray/renewal-runway",        // TODO
-    daybook: "https://github.com/connorfray/sam-daybook",          // TODO
-    ask: "https://github.com/connorfray/renewal-math-mcp",         // TODO
-    calculator: "https://github.com/connorfray/seat-cost-model",   // TODO
-    lab: "https://github.com/connorfray/model-scorecard"           // TODO
+    runway: "https://github.com/connorfray/sam-runway",
+    daybook: "https://github.com/connorfray/sam-daybook",
+    ask: "https://github.com/connorfray/sam-ask",
+    calculator: "https://github.com/connorfray/sam-seat-calculator",
+    lab: "https://github.com/connorfray/sam-lab"
   }
 };
 

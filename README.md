@@ -1,6 +1,6 @@
 # SAM family site
 
-A static landing page for the SAM family: five linked projects for people who manage software renewals, vendors and licenses.
+A static landing page for the SAM family: five open source projects (MIT license) for people who manage software renewals, vendors and licenses.
 
 - **SAM Runway**: a local-first renewals and software asset dashboard (the flagship).
 - **SAM Daybook**: a local daily notes app for vendor and renewal work.
@@ -42,15 +42,15 @@ node preview.mjs
 
 Then open http://127.0.0.1:8842/. Pass another port as the first argument if 8842 is taken, for example `node preview.mjs 8850`. The server binds to 127.0.0.1 only and serves this folder only.
 
-## Placeholders the owner must fill
+## Settings in `assets/site.js`
 
 All of them are in one object at the top of `assets/site.js`:
 
 | Setting | Now | What to do |
 |---|---|---|
-| `OWNER_NAME` | `"the author"` | Put your name as it should appear in "How this was built". The page reads well with the placeholder. |
-| `REPOS` | five `https://github.com/connorfray/<repo>` URLs, each marked TODO | Confirm or change each URL once the repositories are named and public. The repo names used are the current folder names: `renewal-runway`, `sam-daybook`, `renewal-math-mcp`, `seat-cost-model`, `model-scorecard`. |
-| `REPO_LINKS_LIVE` | `false` | Set to `true` when the URLs are right. Until then the "Source code" buttons stay hidden and the footer lists plain project names, so the page has no dead links. |
+| `OWNER_NAME` | `"Connor Fray"` | Done. The same name is also in the page itself, so it reads right without JavaScript. |
+| `REPOS` | `https://github.com/connorfray/` plus `sam-runway`, `sam-daybook`, `sam-ask`, `sam-seat-calculator` and `sam-lab` | Done. These are the GitHub names; the local folders keep their working names. |
+| `REPO_LINKS_LIVE` | `false` | The one setting left. Set it to `true` once the five repositories are public. Until then the "Source code" buttons stay hidden and the footer lists plain project names, so the page has no dead links. |
 
 One more, outside the JS: `name` in `wrangler.jsonc` is `sam-family-site`. Change it before the first Cloudflare deploy if you want another project name.
 
@@ -79,7 +79,7 @@ The site is then served at `https://<user>.github.io/<repo>/`. It works under th
 
 ## Updating the two embedded pieces
 
-**Runway demo.** Copy `docs\demo\index.html` from the `renewal-runway` repo over `runway-demo\index.html`. Nothing else is needed.
+**Runway demo.** Copy `docs\demo\index.html` from the SAM Runway repo (`sam-runway`, local folder `renewal-runway`) over `runway-demo\index.html`. Nothing else is needed.
 
 **Seat calculator.** The copy here differs from the calculator repo's own `dist` in three small ways, so that it works from a subfolder and from disk:
 
@@ -87,14 +87,14 @@ The site is then served at `https://<user>.github.io/<repo>/`. It works under th
 2. In `seat-calculator/index.html` the script tag is `<script defer src=...>`, not `<script type="module" crossorigin src=...>`, and the stylesheet link has no `crossorigin` attribute. Browsers refuse module scripts from `file://`, and the bundle has no imports or exports, so a deferred classic script behaves the same.
 3. A "Back to the SAM family page" link was added to its footer, and the `_headers` file was left out (it sets `X-Frame-Options` for a root deploy and has no effect in a subfolder).
 
-To rebuild: copy the `seat-cost-model` folder somewhere temporary, add `base: "./"` to its Vite config, run `npm ci` and `npm run build`, copy `dist\index.html` and `dist\assets` here, and reapply points 2 and 3.
+To rebuild: copy the SAM Seat Calculator repo (`sam-seat-calculator`, local folder `seat-cost-model`) somewhere temporary, add `base: "./"` to its Vite config, run `npm ci` and `npm run build`, copy `dist\index.html` and `dist\assets` here, and reapply points 2 and 3.
 
 ## Decisions made while building
 
 The owner was away, so these were decided without asking.
 
-- **No "open source" wording on the page.** The Runway and Daybook READMEs say no license has been chosen and that reuse is not granted yet. The page says "five linked projects" instead.
-- **Source links are off until the owner turns them on.** See `REPO_LINKS_LIVE` above. Publishing and naming are not decided, and a link to a repository that is private or missing reads badly.
+- **"Open source" wording.** At first the page said "five linked projects", because no license had been chosen. All five projects are now MIT licensed, so the page says "open source" and names the license.
+- **Source links are off until the repositories are public.** See `REPO_LINKS_LIVE` above. A link to a repository that is private or missing reads badly.
 - **"11 views plus Settings".** The Runway README's table lists eleven working views and Settings.
 - **SAM Ask is described with its limits.** The six tools that read from Runway and Daybook are off by default and, per its README, have so far been tested against a mock server only. The page says so.
 - **The two SAM Ask examples** use figures recorded in that README's worked examples (contracts LF-003 and LF-001, "today" fixed at 2027-01-15). The wording of the questions is illustrative, and the page says that too.
@@ -108,4 +108,8 @@ The owner was away, so these were decided without asking.
 
 ## How this was built
 
-The site was specified and directed by the owner. The code was written by Claude Code, Anthropic's coding agent.
+The site was specified and directed by Connor Fray. The code was written by Claude Code, Anthropic's coding agent.
+
+## License
+
+MIT, copyright Connor Fray. See [LICENSE](LICENSE).
