@@ -373,6 +373,7 @@ code { font-family: var(--mono); font-size: 0.9em; }
   .card, .family a, .btn, .dots i { border: 1px solid CanvasText; }
   .dots i.on { background: CanvasText; }
 }
+.nobreak { white-space: nowrap; }
 @media print {
   body { background: #fff; }
   .banner, .stat-hero, .btn-primary { print-color-adjust: exact; -webkit-print-color-adjust: exact; }

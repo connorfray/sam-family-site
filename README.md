@@ -5,7 +5,7 @@ A static landing page for the SAM family: six open source projects (MIT license)
 - **SAM Runway**: a local-first renewals and software asset dashboard (the flagship).
 - **SAM Daybook**: a local daily notes app for vendor and renewal work.
 - **SAM Ask**: an MCP server with contract and deal math tools and read-only tools over Runway and Daybook.
-- **SAM Agent**: a Claude Code agent that drafts renewal and negotiation work with SAM Ask's math, for a person to check.
+- **SAM Agent**: a Claude Code agent that drafts renewal, negotiation and budget tie-out work with SAM Ask's math and its own checks tools, for a person to check.
 - **SAM Seat Calculator**: a one-page AI seat cost calculator.
 - **SAM Lab**: a scorecard of a free local model beside Claude on 20 public contract-extraction tasks.
 
@@ -101,7 +101,7 @@ The owner was away, so these were decided without asking.
 - **The two SAM Ask examples** use figures recorded in that README's worked examples (contracts LF-003 and LF-001, "today" fixed at 2027-01-15). The wording of the questions is illustrative, and the page says that too.
 - **SAM Lab.** The headline is the local model (stock `gpt-oss:20b`) at 18 of 20 correct with 0 unsupported claims when a quote is required, with Claude Opus 5.5 giving the same answer on all 20 tasks. Answering alone, the local model scored 18 and Claude 17. The Claude half cost $0.96. The page carries the README's own cautions: one run of each kind on 20 short contracts, a one-task difference means nothing, the two shared misses are arguable labels, and an earlier modified build of the same model scored 13 of 20.
 - **"No cloud" is scoped to the apps.** SAM Ask is used by an AI assistant, and SAM Lab's Claude half calls a cloud API, so the principle is worded about Runway and Daybook.
-- **SAM Agent** is described from its own README and its latest published scenario run (6 of 6 passing). The page says results vary from run to run, and that the agent runs in Claude Code, so the documents it reads go to the model. The example is the planted-instruction scenario, with the request shortened.
+- **SAM Agent** is described from its own README and its latest published scenario run (7 of 7 passing). The page says results vary from run to run, and that the agent runs in Claude Code, so the documents it reads go to the model. The two examples are the planted-instruction scenario and the budget tie-out scenario, with the requests shortened. The tie-out figures ($318,135 of actuals, $138,000 open on purchase orders no budget line explains) come from that run's memo, on the invented Larkfield exports.
 - **SAM Ask lists sixteen tools**: the ten contract and judgement tools and the six deal math tools added with SAM Agent. The six app tools are described separately, as before.
 - **No hosted Daybook demo.** Daybook is a Windows app with a local server. The page shows screenshots and says it is built to run locally.
 - **Design.** Colors, the brand gradient, glass controls, soft cards and accent bands come from Runway's Vivid theme (`web/themes/vivid/vivid.css` and `palette.md`), with the same contrast-checked ink tokens. Dark mode follows the system setting. The system font stack is used, as in Runway, so no font files are loaded.
