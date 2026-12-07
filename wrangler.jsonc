@@ -1,6 +1,5 @@
 {
-  // Static files only: no Worker script, no build step. Not deployed yet.
-  // TODO(owner): choose the project name before the first deploy.
+  // Static files only: no Worker script, no build step.
   "name": "sam-family-site",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./" }

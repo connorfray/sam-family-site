@@ -4,9 +4,9 @@ var SITE = {
   // The name shown in "How this was built".
   OWNER_NAME: "Connor Fray",
 
-  // TODO(owner): set to true once the repositories are public and the URLs below are right.
-  // While false, the "Source code" buttons stay hidden and the footer lists plain names.
-  REPO_LINKS_LIVE: false,
+  // The repositories are public, so the "Source code" buttons and footer links are on.
+  // Set to false to hide the buttons and list plain names in the footer.
+  REPO_LINKS_LIVE: true,
 
   // The repository of each project.
   REPOS: {

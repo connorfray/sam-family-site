@@ -51,13 +51,11 @@ All of them are in one object at the top of `assets/site.js`:
 |---|---|---|
 | `OWNER_NAME` | `"Connor Fray"` | Done. The same name is also in the page itself, so it reads right without JavaScript. |
 | `REPOS` | `https://github.com/connorfray/` plus `sam-runway`, `sam-daybook`, `sam-ask`, `sam-seat-calculator` and `sam-lab` | Done. These are the GitHub names; the local folders keep their working names. |
-| `REPO_LINKS_LIVE` | `false` | The one setting left. Set it to `true` once the six repositories are public. Until then the "Source code" buttons stay hidden and the footer lists plain project names, so the page has no dead links. |
-
-One more, outside the JS: `name` in `wrangler.jsonc` is `sam-family-site`. Change it before the first Cloudflare deploy if you want another project name.
+| `REPO_LINKS_LIVE` | `true` | Done. The repositories are public, so the "Source code" buttons and the footer links are on. Set it to `false` to hide them again. |
 
 ## Deploy
 
-Nothing has been deployed, and this repository has no remote. Both paths below serve the folder as it is.
+The page is live at https://sam-family-site.cfray.workers.dev, deployed with the Cloudflare steps below. Both paths serve the folder as it is.
 
 ### Cloudflare (Workers static assets)
 
@@ -68,7 +66,7 @@ npx wrangler@latest login
 npx wrangler@latest deploy
 ```
 
-The site is published on a `workers.dev` address. A custom domain can be attached afterwards in the Cloudflare dashboard. These steps follow the Cloudflare Workers static assets documentation as read in December 2026. They have not been run for this repository.
+The site is published on a `workers.dev` address. A custom domain can be attached afterwards in the Cloudflare dashboard. The `name` in `wrangler.jsonc` (`sam-family-site`) sets that address.
 
 ### GitHub Pages
 
