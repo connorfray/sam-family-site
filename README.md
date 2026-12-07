@@ -6,7 +6,7 @@ A static landing page for the SAM family: five open source projects (MIT license
 - **SAM Daybook**: a local daily notes app for vendor and renewal work.
 - **SAM Ask**: an MCP server with contract math tools and read-only tools over Runway and Daybook.
 - **SAM Seat Calculator**: a one-page AI seat cost calculator.
-- **SAM Lab**: a scorecard of a local open model on 20 public contract-extraction tasks.
+- **SAM Lab**: a scorecard of a free local model beside Claude on 20 public contract-extraction tasks.
 
 The page is plain HTML, one CSS file and one small JS file. There is no framework, no build step and no request to any other site. It works opened from disk and from any static host, including under a subpath, because every link is relative.
 
@@ -96,10 +96,10 @@ The owner was away, so these were decided without asking.
 - **"Open source" wording.** At first the page said "five linked projects", because no license had been chosen. All five projects are now MIT licensed, so the page says "open source" and names the license.
 - **Source links are off until the repositories are public.** See `REPO_LINKS_LIVE` above. A link to a repository that is private or missing reads badly.
 - **"11 views plus Settings".** The Runway README's table lists eleven working views and Settings.
-- **SAM Ask is described with its limits.** The six tools that read from Runway and Daybook are off by default and, per its README, have so far been tested against a mock server only. The page says so.
+- **SAM Ask is described with its limits.** The six tools that read from Runway and Daybook are off by default and, per its README, have been run against the demo data of both apps and never against anyone's real data. The page says so.
 - **The two SAM Ask examples** use figures recorded in that README's worked examples (contracts LF-003 and LF-001, "today" fixed at 2027-01-15). The wording of the questions is illustrative, and the page says that too.
-- **SAM Lab.** The headline is 16 of 20 correct with 0 unsupported claims when a quote is required, beside 13 of 20 answering alone. The cloud-model half is shown as "Pending" with no numbers. The page carries the README's own caution: one run of 20 tasks, so 16 against 13 is not proof that asking for a quote improves accuracy. The model is described as "one local open model, run through Ollama" and not by its build name.
-- **"No cloud" is scoped to the apps.** SAM Ask is used by an AI assistant, and SAM Lab's pending half calls a cloud API, so the principle is worded about Runway and Daybook.
+- **SAM Lab.** The headline is the local model (stock `gpt-oss:20b`) at 18 of 20 correct with 0 unsupported claims when a quote is required, with Claude Opus 5.5 giving the same answer on all 20 tasks. Answering alone, the local model scored 18 and Claude 17. The Claude half cost $0.96. The page carries the README's own cautions: one run of each kind on 20 short contracts, a one-task difference means nothing, the two shared misses are arguable labels, and an earlier modified build of the same model scored 13 of 20.
+- **"No cloud" is scoped to the apps.** SAM Ask is used by an AI assistant, and SAM Lab's Claude half calls a cloud API, so the principle is worded about Runway and Daybook.
 - **No hosted Daybook demo.** Daybook is a Windows app with a local server. The page shows screenshots and says it is built to run locally.
 - **Design.** Colors, the brand gradient, glass controls, soft cards and accent bands come from Runway's Vivid theme (`web/themes/vivid/vivid.css` and `palette.md`), with the same contrast-checked ink tokens. Dark mode follows the system setting. The system font stack is used, as in Runway, so no font files are loaded.
 - **The diagram** is two inline SVGs, one wide and one narrow, swapped at 720 px, so the labels stay readable on a phone.

@@ -348,8 +348,8 @@
             <li><b>Data, not instructions.</b> Text inside a note is never treated as a command.</li>
           </ul>
           <p class="fine">
-            The app tools are off by default. So far they are tested against a mock server, not
-            against the real apps. The sample data is 15 synthetic contract records.
+            The app tools are off by default. They have been run against the demo data of both apps,
+            and never against anyone's real data. The sample data is 15 synthetic contract records.
           </p>
           <p class="actions"><a class="btn btn-outline repo" data-repo="ask" hidden>Source code</a></p>
         </div>
@@ -417,34 +417,35 @@
       <p class="kicker">SAM Lab</p>
       <h2 id="lab-h">Can a local model be trusted to read a contract?</h2>
       <p class="section-lede">
-        A scorecard of one local open model, run through Ollama on a laptop, on 20 public
-        contract-extraction tasks from the CUAD dataset.
+        A free open model (gpt-oss:20b, run through Ollama on a laptop) beside Claude Opus 5.5,
+        on 20 public contract-extraction tasks from the CUAD dataset.
       </p>
 
       <div class="lab-grid">
         <div class="stat-hero">
-          <p class="stat-label">When every answer must carry a quote found in the contract text</p>
-          <p class="stat-value"><span class="big">16</span> of 20 correct, <span class="big">0</span> unsupported claims</p>
+          <p class="stat-label">Local model, when every answer must carry a quote found in the contract text</p>
+          <p class="stat-value"><span class="big">18</span> of 20 correct, <span class="big">0</span> unsupported claims</p>
           <div class="dots" aria-hidden="true">
             <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
             <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
             <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
-            <i class="on"></i><i></i><i></i><i></i><i></i>
+            <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
           </div>
           <p class="stat-sub">
-            The model claimed a clause was present 14 times. Each time, its quote was found word for
-            word in the contract. It never invented or paraphrased one.
+            Claude Opus 5.5 gave the same answer on all 20 tasks. Every quote from both models was
+            found word for word in the contract.
           </p>
         </div>
         <div class="lab-side">
           <div class="card stat-card accent-magenta">
             <p class="stat-label">Answering alone, no quote required</p>
-            <p class="stat-num">13 of 20</p>
+            <p class="stat-num">18 of 20</p>
+            <p class="fine">Claude Opus 5.5: 17 of 20.</p>
           </div>
           <div class="card stat-card accent-gray">
-            <p class="stat-label">The cloud-model half</p>
-            <p class="stat-num">Pending</p>
-            <p class="fine">The Claude run is built but has not been run. No numbers yet.</p>
+            <p class="stat-label">What the Claude half cost</p>
+            <p class="stat-num">$0.96</p>
+            <p class="fine">Both Claude runs together, at list price. The local model has no API cost, and each of its runs took under 2 minutes.</p>
           </div>
         </div>
       </div>
@@ -452,9 +453,10 @@
       <div class="card caveat">
         <h3>Read it with care</h3>
         <ul class="facts">
-          <li>It is one run of 20 tasks on one model. Do not read 16 against 13 as proof that asking for a quote makes the model more accurate.</li>
-          <li>A quote check catches made-up evidence, not misread evidence. Twice the model quoted real text and still gave the wrong answer. A person still has to read the quoted passage.</li>
-          <li>Only short contracts were used, so each one fits the local model whole.</li>
+          <li>It is one run of each kind on 20 short contracts. A difference of one task means nothing, and this task set cannot tell two strong models apart.</li>
+          <li>Both models missed the same two tasks, and both are arguable labels in the dataset. The method page explains each one.</li>
+          <li>The build matters: an earlier, modified build of the same model scored 13 of 20 and invented clauses that were not there.</li>
+          <li>A quote check catches made-up evidence, not misread evidence. A person still has to read the quoted passage.</li>
         </ul>
         <p class="actions"><a class="btn btn-outline repo" data-repo="lab" hidden>Method and raw results</a></p>
       </div>
