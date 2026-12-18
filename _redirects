@@ -1,0 +1,5 @@
+# The Runway demo moved to GitHub Pages, where the SAM Runway repository rebuilds it every morning.
+# Exact paths: each form of the old address needs its own line.
+/runway-demo https://connorfray.github.io/sam-runway/ 302
+/runway-demo/ https://connorfray.github.io/sam-runway/ 302
+/runway-demo/index.html https://connorfray.github.io/sam-runway/ 302

@@ -9,7 +9,7 @@ A static landing page for the SAM family: six open source projects (MIT license)
 - **SAM Seat Calculator**: a one-page AI seat cost calculator.
 - **SAM Lab**: a scorecard of a free local model beside Claude on 20 public contract-extraction tasks.
 
-The page is plain HTML, one CSS file and one small JS file. There is no framework, no build step and no request to any other site. It works opened from disk and from any static host, including under a subpath, because every link is relative.
+The page is plain HTML, one CSS file and one small JS file. There is no framework, no build step and no request to any other site. It works opened from disk and from any static host, including under a subpath, because every link to its own files is relative. The Runway demo buttons open the live demo, which the SAM Runway repository rebuilds every morning on GitHub Pages.
 
 Everything shown is invented demo data for one fictional company, Larkfield Group. The one exception is SAM Lab, whose test contracts are public filings from the CUAD dataset.
 
@@ -24,8 +24,8 @@ A phone-width capture in light mode is in [docs/screenshot-mobile.png](docs/scre
 | `index.html` | The landing page |
 | `assets/site.css` | Styles, light and dark, taken from Runway's Vivid theme |
 | `assets/site.js` | The config object (owner name, repo URLs) and about 15 lines that apply it |
-| `assets/img/` | Screenshots copied from the project repos, and the quokka sprite |
-| `runway-demo/index.html` | A copy of the standalone SAM Runway demo snapshot (about 3.4 MB, self-contained) |
+| `assets/img/` | Screenshots copied from the project repos, the link-preview card (`og-card.jpg`) and the quokka sprite |
+| `_redirects` | Sends the old `/runway-demo/` address to the live Runway demo (Cloudflare only; GitHub Pages ignores it) |
 | `seat-calculator/` | The built SAM Seat Calculator |
 | `preview.mjs` | A tiny local static server for previewing, no dependencies |
 | `wrangler.jsonc`, `.assetsignore` | Cloudflare config for a static-assets deploy |
@@ -33,7 +33,7 @@ A phone-width capture in light mode is in [docs/screenshot-mobile.png](docs/scre
 
 ## Preview
 
-Open `index.html` in a browser. That is enough: the page, the Runway demo and the calculator all work from disk.
+Open `index.html` in a browser. That is enough: the page and the calculator work from disk, and the Runway demo buttons open the live demo online.
 
 To preview over HTTP, as a host would serve it:
 
@@ -74,11 +74,11 @@ The site is published on a `workers.dev` address. A custom domain can be attache
 2. In the repository, open Settings, then Pages.
 3. Under "Build and deployment", choose "Deploy from a branch", pick the default branch and the `/ (root)` folder, and save.
 
-The site is then served at `https://<user>.github.io/<repo>/`. It works under that subpath because all links are relative. No Jekyll features are used. If Pages ever skips a file, add an empty `.nojekyll` file at the root.
+The site is then served at `https://<user>.github.io/<repo>/`. It works under that subpath because every link to its own files is relative. No Jekyll features are used. If Pages ever skips a file, add an empty `.nojekyll` file at the root.
 
-## Updating the two embedded pieces
+## The Runway demo and the embedded calculator
 
-**Runway demo.** Copy `docs\demo\index.html` from the SAM Runway repo (`sam-runway`, local folder `renewal-runway`) over `runway-demo\index.html`. Nothing else is needed.
+**Runway demo.** Nothing to update here. The SAM Runway repository (`sam-runway`, local folder `renewal-runway`) rebuilds its live demo every morning at https://connorfray.github.io/sam-runway/ with its own workflow (`.github/workflows/demo.yml`). This page links to it, and `_redirects` sends the address this site used before, `/runway-demo/`, there.
 
 **Seat calculator.** The copy here differs from the calculator repo's own `dist` in three small ways, so that it works from a subfolder and from disk:
 
